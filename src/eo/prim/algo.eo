@@ -8,16 +8,24 @@
 +version 0.0.0
 
 [edges] > algo
-  $.findEdges (* (edges.at first.as-number)) (set (* (edges.at first.as-number).from (edges.at first.as-number).to)) edges > @
-  $.findFirstEdge 0 0 > first!
+  if. > @
+    first.as-number.eq -1
+    *
+    $.findEdges (* (edges.at first.as-number)) (set (* (edges.at first.as-number).from (edges.at first.as-number).to)) edges
+  $.findFirstEdge -1 0 > first!
   [^ minimum index] > findFirstEdge
     if. > @
       index.gte ^.edges.length
       minimum
       if.
-        ($.^.edges.at index).weight.lt ($.^.edges.at minimum).weight
-        $.^.findFirstEdge index (index.plus 1)
+        ($.^.edges.at index).from.eq ($.^.edges.at index).to
         $.^.findFirstEdge minimum (index.plus 1)
+        if.
+          or.
+            minimum.eq -1
+            ($.^.edges.at index).weight.lt ($.^.edges.at minimum).weight
+          $.^.findFirstEdge index (index.plus 1)
+          $.^.findFirstEdge minimum (index.plus 1)
   [^ tree nodes rest] > findEdges
     if. > @
       chosen.as-number.eq -1
